@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/akshutube-banner.svg" alt="AkshuTube AI — create, review and publish videos with AI" width="100%" />
+  <h1>🎬 AkshuTube AI</h1>
 
   <p><strong>Your self-hosted AI video studio for YouTube.</strong><br />Turn an idea, article or GitHub repository into a narrated video, review every scene, create Shorts and publish only when you approve.</p>
 
@@ -27,35 +27,35 @@ AkshuTube AI brings the video-production workflow into one local dashboard. Plan
 ### Your video command center
 
 <p align="center">
-  <a href="assets/screenshots/studio-overview.png"><img src="assets/screenshots/studio-overview.png" alt="AkshuTube AI dashboard overview with review queue, generation jobs and upcoming releases" width="100%" /></a>
+  <a href="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-overview.png"><img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-overview.png" alt="AkshuTube AI dashboard overview with review queue, generation jobs and upcoming releases" width="100%" /></a>
 </p>
 <p align="center"><sub>Overview · Review queue · Generation progress · Upcoming releases</sub></p>
 
 ### Plan with the AI operator
 
 <p align="center">
-  <a href="assets/screenshots/studio-operator.png"><img src="assets/screenshots/studio-operator.png" alt="AI operator workspace for channel strategy and video planning" width="100%" /></a>
+  <a href="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-operator.png"><img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-operator.png" alt="AI operator workspace for channel strategy and video planning" width="100%" /></a>
 </p>
 <p align="center"><sub>Set your channel goals and let the operator prepare a plan for your review.</sub></p>
 
 ### Review before you publish
 
 <p align="center">
-  <a href="assets/screenshots/studio-review.png"><img src="assets/screenshots/studio-review.png" alt="Video review studio with preview, quality checks and publishing controls" width="100%" /></a>
+  <a href="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-review.png"><img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-review.png" alt="Video review studio with preview, quality checks and publishing controls" width="100%" /></a>
 </p>
 <p align="center"><sub>Inspect the video, scenes, metadata and quality checks before approving it.</sub></p>
 
 ### Sample visual assets
 
 <p align="center">
-  <img src="assets/demo/artwork/concorde.jpg" alt="Concorde aircraft above clouds" width="24%" />
-  <img src="assets/demo/artwork/ocean.jpg" alt="Underwater data center concept" width="24%" />
-  <img src="assets/demo/artwork/bridge.jpg" alt="Golden Gate Bridge in fog" width="24%" />
-  <img src="assets/demo/artwork/subway.jpg" alt="Historic underground subway concept" width="24%" />
+  <img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/demo/artwork/concorde.jpg" alt="Concorde aircraft above clouds" width="24%" />
+  <img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/demo/artwork/ocean.jpg" alt="Underwater data center concept" width="24%" />
+  <img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/demo/artwork/bridge.jpg" alt="Golden Gate Bridge in fog" width="24%" />
+  <img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/demo/artwork/subway.jpg" alt="Historic underground subway concept" width="24%" />
 </p>
 <p align="center"><sub>Bundled demo artwork used to preview the workflow. These are sample visuals, not proof of published channel results.</sub></p>
 
-> **Screenshot and asset note:** The dashboard screenshots and demo artwork above are included in this repository's `assets/` folder and are retained from the upstream project. They illustrate the bundled interface and demo experience; they are not represented as original screenshots created by the maintainer.
+> **Screenshot and asset note:** The dashboard screenshots and demo artwork above are loaded from the original upstream repository. They illustrate the interface and demo experience; they are not represented as original screenshots created by the maintainer.
 
 ---
 
@@ -244,7 +244,6 @@ See [AI provider setup](docs/providers.md) for provider-specific configuration a
 ```text
 .
 ├── agents/                 # Strategy, scripts, thumbnails, SEO and publishing agents
-├── assets/                 # Dashboard screenshots and demo artwork
 ├── dashboard/              # Web dashboard UI
 ├── database/               # SQLite schema and data access
 ├── docs/                   # Feature, provider, API and troubleshooting guides
@@ -262,7 +261,7 @@ See [AI provider setup](docs/providers.md) for provider-specific configuration a
 
 Maintained and customized by **[Akshat Singh Tomar](https://github.com/Akshattomar2)**.
 
-This repository is a customized adaptation of the open-source [youtube-automation-agent](https://github.com/darkzOGx/youtube-automation-agent). The upstream MIT license and relevant notices are retained in this distribution. The screenshots and demo artwork are included from the upstream project as part of the adapted codebase. This attribution does not imply that the maintainer authored the upstream project or created those original assets.
+This repository is a customized adaptation of the open-source [youtube-automation-agent](https://github.com/darkzOGx/youtube-automation-agent). The upstream MIT license and relevant notices are retained in this distribution. The screenshots and demo artwork are displayed from the upstream project's public raw-file URLs. This attribution does not imply that the maintainer authored the upstream project or created those original assets.
 
 If you build on this adaptation, retain the applicable license and attribution notices and review third-party provider terms for your own use.
 
