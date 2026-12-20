@@ -1,75 +1,169 @@
 <div align="center">
-  <img src="assets/akshutube-banner.svg" alt="AkshuTube AI — create, review and publish videos with AI" width="100%" />
+  <img src="assets/akshutube-banner.svg" alt="AkshuTube AI" width="100%" />
 
-  <p><strong>Your self-hosted AI video studio for YouTube.</strong><br />Turn an idea, article or GitHub repository into a narrated video, review every scene, create Shorts and publish only when you approve.</p>
+  <h1>AkshuTube AI</h1>
+  <p><strong>Plan Smarter. Create Faster. Automate YouTube with AI.</strong></p>
+  <p>A self-hosted YouTube production platform concept built around AI-assisted planning, media generation, review, and publishing workflows.</p>
 
   <p>
-    <a href="https://github.com/Akshattomar2/Agentic-Youtube-Automation"><img src="https://img.shields.io/badge/GitHub-Akshattomar2-181717?logo=github" alt="GitHub repository" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2ea44f.svg" alt="MIT license" /></a>
-    <img src="https://img.shields.io/badge/Node.js-18.17%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 18.17 or newer" />
-    <img src="https://img.shields.io/badge/Self--hosted-Yes-7c3aed" alt="Self-hosted" />
-    <img src="https://img.shields.io/badge/Publishing-Approval--first-ff6b35" alt="Approval-first publishing" />
+    <a href="https://github.com/Akshattomar2/Agentic-Youtube-Automation"><img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github" alt="GitHub repository" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2ea44f.svg" alt="MIT License" /></a>
+    <img src="https://img.shields.io/badge/Node.js-%3E%3D18.17.0-339933?logo=nodedotjs&logoColor=white" alt="Node.js 18.17 or newer" />
+    <img src="https://img.shields.io/badge/Express-4.x-000000?logo=express" alt="Express 4" />
+    <img src="https://img.shields.io/badge/JavaScript-CommonJS-f7df1e?logo=javascript&logoColor=222" alt="JavaScript" />
   </p>
 
-  <p><a href="#-quick-start">Quick start</a> · <a href="#-what-you-can-do">Features</a> · <a href="#-setup-guide">Setup guide</a> · <a href="#-ai-providers-and-costs">Providers & costs</a> · <a href="#-documentation">Documentation</a></p>
+  <p>
+    <a href="#project-status">Project status</a> ·
+    <a href="#overview">Overview</a> ·
+    <a href="#features">Features</a> ·
+    <a href="#installation">Installation</a> ·
+    <a href="#configuration">Configuration</a> ·
+    <a href="#testing">Testing</a>
+  </p>
 </div>
 
 ---
 
-## ✨ Welcome to AkshuTube AI
+> [!WARNING]
+> **Repository completeness notice:** The current `main` branch is an incomplete source snapshot. It contains the application entry point and package metadata, but it does not contain several directories and modules imported by the entry point or targeted by npm scripts. As a result, the normal application, demo, and test workflows cannot currently be verified and are expected to fail until the missing source files are restored. This README intentionally distinguishes the project's intended capabilities from functionality that can be confirmed in this checkout.
 
-AkshuTube AI brings the video-production workflow into one local dashboard. Plan a channel, research ideas, generate scripts and narration, assemble videos, review the result, repurpose it into Shorts and track performance after publishing.
+## Project status
 
-**You stay in control:** videos wait for human review and approval before publishing. Demo and simulated content is clearly separated from real productions.
+AkshuTube AI is documented as an AI-assisted YouTube production system. The repository metadata and `index.js` describe a Node.js/Express application with SQLite, AI-provider integrations, video-production services, and channel-management workflows.
 
-## 🖥️ Take a look inside
+However, a source-tree audit of the current `main` branch found only the root-level project files and one SVG banner. The following implementation directories referenced by `index.js` or `package.json` are not present:
 
-### Your video command center
+- `agents/`
+- `database/`
+- `utils/`
+- `routes/`
+- `schedules/`
+- `mcp/`
+- `scripts/`
+- `tests/`
+- `dashboard/`
+- `docs/`
 
-<p align="center">
-  <a href="assets/screenshots/studio-overview.png"><img src="assets/screenshots/studio-overview.png" alt="AkshuTube AI dashboard overview with review queue, generation jobs and upcoming releases" width="100%" /></a>
-</p>
-<p align="center"><sub>Overview · Review queue · Generation progress · Upcoming releases</sub></p>
+The entry point imports modules such as `./utils/logger`, `./database/db`, `./agents/content-strategy-agent`, and `./routes/workspaces-routes`. Those imports cannot resolve in the current branch.
 
-### Plan with the AI operator
+**What this means:** You can inspect the project metadata, configuration template, entry-point code, setup/authentication helper files, and project history. You should not treat the current branch as a verified, runnable release until the missing implementation is restored and the checks below pass.
 
-<p align="center">
-  <a href="assets/screenshots/studio-operator.png"><img src="assets/screenshots/studio-operator.png" alt="AI operator workspace for channel strategy and video planning" width="100%" /></a>
-</p>
-<p align="center"><sub>Set your channel goals and let the operator prepare a plan for your review.</sub></p>
+## Overview
 
-### Review before you publish
+The intended product brings several stages of YouTube production into one self-hosted workspace:
 
-<p align="center">
-  <a href="assets/screenshots/studio-review.png"><img src="assets/screenshots/studio-review.png" alt="Video review studio with preview, quality checks and publishing controls" width="100%" /></a>
-</p>
-<p align="center"><sub>Inspect the video, scenes, metadata and quality checks before approving it.</sub></p>
+- Plan channel content and research video topics.
+- Draft scripts and prepare metadata.
+- Generate or source visual and audio assets.
+- Assemble and render video projects.
+- Review production output before publishing.
+- Manage publishing and evaluate channel performance.
 
-### Sample visual assets
+The project is designed around human review rather than silently publishing unreviewed generated content. These are the product goals described by the repository's entry point, configuration template, and changelog; the underlying agent and service implementations are not included in the current branch, so their behavior cannot be independently confirmed here.
 
-<p align="center">
-  <img src="assets/demo/artwork/concorde.jpg" alt="Concorde aircraft above clouds" width="24%" />
-  <img src="assets/demo/artwork/ocean.jpg" alt="Underwater data center concept" width="24%" />
-  <img src="assets/demo/artwork/bridge.jpg" alt="Golden Gate Bridge in fog" width="24%" />
-  <img src="assets/demo/artwork/subway.jpg" alt="Historic underground subway concept" width="24%" />
-</p>
-<p align="center"><sub>Bundled demo artwork used to preview the workflow. These are sample visuals, not proof of published channel results.</sub></p>
+## Dashboard showcase
 
-> **Screenshot and asset note:** The dashboard screenshots and demo artwork above are included in this repository's `assets/` folder and are retained from the upstream project. They illustrate the bundled interface and demo experience; they are not represented as original screenshots created by the maintainer.
+The repository currently contains one visual asset:
 
----
+- [AkshuTube AI banner](assets/akshutube-banner.svg)
 
-## 🚀 Quick start
+There are no tracked dashboard screenshots or demo-artwork files in the current branch. In particular, the paths `assets/screenshots/` and `assets/demo/artwork/` referenced by earlier documentation are absent. No fabricated or remotely sourced screenshots are used in this README.
 
-You can explore the dashboard in demo mode without an AI API key or YouTube account.
+When genuine screenshots are added to the repository, this section can be expanded to show the dashboard, AI operator, and video-review experience.
 
-### 1. Install the prerequisites
+## Features and implementation status
 
-- **Node.js 20 or newer** is recommended (the package declares Node.js `18.17+`).
-- **npm**, included with Node.js.
-- **Git** to clone the repository.
+The following table separates declared project intent from what can be verified in this checkout.
 
-Check your installation:
+| Area | Evidence in the current branch | Status |
+|---|---|---|
+| Node.js application entry point | `index.js` and `package.json` | Present; imports missing modules |
+| Express application | Express dependency and `index.js` | Declared; runtime not verified |
+| SQLite persistence | `sqlite3` dependency and database imports | Database implementation missing |
+| AI content agents | Agent imports and npm script declarations | Agent source files missing |
+| AI provider configuration | `.env.example` | Provider adapters not included |
+| Video generation and rendering | Media-service imports and configuration examples | Service implementations missing |
+| YouTube OAuth and publishing | `googleapis`, `modern-auth.js`, `oauth-server.js` | Full credential and publishing workflow not verified |
+| Browser dashboard | Dashboard-related application references | Dashboard assets/source directory missing |
+| MCP integration | `mcp` npm script and entry-point references | MCP server source missing |
+| Automated tests | `test.js` and npm test scripts | Referenced test modules missing |
+
+The changelog and application entry point refer to capabilities such as content strategy, script writing, thumbnail design, SEO, video production, Shorts repurposing, localization, analytics, audience engagement, and multi-channel workspaces. They are **intended or previously documented capabilities**, not verified working features in the current source snapshot.
+
+## Architecture
+
+The diagram below represents the repository state that can be verified today. It is deliberately not a diagram of an assumed production system.
+
+```mermaid
+flowchart TD
+    User[Developer or operator] --> Scripts[package.json scripts]
+    Scripts --> Entry[index.js]
+    Config[.env.example] --> Entry
+    Deps[Installed npm dependencies] --> Entry
+    Entry --> Express[Express application setup]
+    Entry -. imports unavailable .-> Agents[agents/]
+    Entry -. imports unavailable .-> Services[utils/]
+    Entry -. imports unavailable .-> Database[database/]
+    Entry -. imports unavailable .-> Routes[routes/]
+    Entry -. imports unavailable .-> Scheduler[schedules/]
+    Scripts -. target unavailable .-> MCP[mcp/server.js]
+    Scripts -. target unavailable .-> Tests[tests/]
+    style Missing fill:#fff4e5,stroke:#b7791f,color:#663c00
+    style Agents fill:#fff4e5,stroke:#b7791f,color:#663c00
+    style Services fill:#fff4e5,stroke:#b7791f,color:#663c00
+    style Database fill:#fff4e5,stroke:#b7791f,color:#663c00
+    style Routes fill:#fff4e5,stroke:#b7791f,color:#663c00
+    style Scheduler fill:#fff4e5,stroke:#b7791f,color:#663c00
+    style MCP fill:#fff4e5,stroke:#b7791f,color:#663c00
+    style Tests fill:#fff4e5,stroke:#b7791f,color:#663c00
+```
+
+### Technology declared by the package
+
+| Component | Package/configuration evidence |
+|---|---|
+| Runtime | Node.js `>=18.17.0` |
+| Application framework | Express 4 |
+| Language/module format | JavaScript / CommonJS |
+| Database library | `sqlite3` |
+| AI SDKs | OpenAI SDK and Google GenAI SDK |
+| Other integrations | Google APIs, Replicate |
+| Browser automation/rendering dependency | Playwright |
+| Image processing | Sharp |
+| Scheduling dependency | node-cron |
+| Logging | Winston |
+
+A dependency being present in `package.json` does not by itself prove that a complete feature is wired up or usable.
+
+## Intended production workflow
+
+The product documentation describes the following end-to-end workflow. It is a description of intended behavior, not a runnable tutorial for the incomplete branch.
+
+1. **Configure a channel** — set channel identity, target audience, region, and publishing defaults.
+2. **Plan content** — prepare a content strategy and identify topics.
+3. **Research a topic** — collect source material and verify factual claims.
+4. **Draft a script** — create a structured script for human editing.
+5. **Prepare a thumbnail** — create or select visual artwork.
+6. **Generate narration and visuals** — configure the chosen speech, image, stock-footage, or video provider.
+7. **Render the video** — assemble assets using the intended local media pipeline.
+8. **Review the result** — inspect the video, scenes, metadata, and quality checks.
+9. **Approve the production** — retain a human approval step before publishing.
+10. **Publish or schedule** — connect YouTube credentials and choose the intended publishing settings.
+11. **Review analytics** — use performance data to inform future content decisions.
+
+The current branch does not include the agent, database, route, or media-service modules needed to validate these steps. Do not connect production credentials or rely on automated publishing until the implementation is restored and tested.
+
+## Installation
+
+### Prerequisites
+
+- Node.js **18.17.0 or newer**, as declared in `package.json`.
+- npm (included with Node.js).
+- Git.
+- FFmpeg and a compatible browser runtime may be required by the intended media workflow; the exact runtime setup cannot be confirmed from the missing renderer source.
+
+Check your tools:
 
 ```bash
 node --version
@@ -77,227 +171,233 @@ npm --version
 git --version
 ```
 
-### 2. Download the project
+### Clone the repository
 
 ```bash
 git clone https://github.com/Akshattomar2/Agentic-Youtube-Automation.git
 cd Agentic-Youtube-Automation
 ```
 
-### 3. Install dependencies
+### Install locked dependencies
 
 ```bash
 npm ci
 ```
 
-### 4. Launch the demo
+The repository includes both `package.json` and `package-lock.json`, so `npm ci` is the reproducible dependency-install command.
 
-```bash
-npm run demo
-```
+### Starting the application
 
-Open **http://localhost:3456** in your browser. Explore the sample channel, review sample productions and navigate the dashboard. Demo mode uses temporary data and keeps YouTube publishing disabled.
-
-To stop the server, return to the terminal and press **Ctrl + C**.
-
----
-
-## 🧭 Setup guide: create your first real video
-
-When you're ready to generate a real video, follow these steps.
-
-### Step 1 — Install the browser renderer
-
-The local video renderer uses Chromium and FFmpeg. Install the Playwright browser once:
-
-```bash
-npx playwright install chromium
-```
-
-The optional `ffmpeg-static` package is included as a dependency and normally provides FFmpeg. If your system cannot find it, install FFmpeg separately or set `FFMPEG_PATH` to its executable.
-
-### Step 2 — Configure an AI provider
-
-Run the interactive setup:
-
-```bash
-npm run walkthrough
-```
-
-Choose a text provider and enter its API key when prompted. You can skip YouTube connection during the first setup. A provider with text and speech support can cover script writing and narration; otherwise, configure a separate narration provider.
-
-You can also copy `.env.example` to `.env` and configure the variables manually. **Never commit `.env`, API keys, OAuth credentials or `config/credentials.json` to GitHub.**
-
-### Step 3 — Start AkshuTube AI
+The package declares these commands:
 
 ```bash
 npm start
+npm run demo
 ```
 
-Open **http://localhost:3456**.
+**Current limitation:** Both commands execute `index.js`. That file imports modules from the missing `utils/`, `database/`, `agents/`, `schedules/`, and `routes/` directories. Therefore, the application and demo are not expected to start successfully from the current branch. These commands are documented as declared scripts, not as verified working launch instructions.
 
-### Step 4 — Configure your channel
+The default port in `.env.example` is `3456`. If the application is restored and a port conflict occurs, change `PORT` in your local `.env` file.
 
-In the dashboard:
+## Configuration
 
-1. Open **Channel setup**.
-2. Set your channel name, target audience, content style, voice and preferred language.
-3. Choose your visual style, caption preferences and review settings.
-4. Save your configuration.
+The configuration template is [`.env.example`](.env.example). Create a local copy before adding credentials:
 
-### Step 5 — Generate a video
-
-1. Select **Create video**.
-2. Enter a topic or import a public article / supported URL.
-3. Choose a content recipe and start generation.
-4. Track progress from **Overview** or **Pipeline**.
-5. Open the finished production to preview or download the MP4.
-
-### Step 6 — Review and approve
-
-Check the narration, visuals, captions, sources, metadata and media rights. Fix or regenerate anything that needs attention. The app is designed around an approval-first workflow: review the production and explicitly approve it before scheduling or publishing.
-
-### Step 7 — Connect YouTube (optional)
-
-You do **not** need YouTube OAuth to create and download an MP4. Connect a channel only when you want YouTube publishing, scheduling or channel analytics:
-
-1. Create or select a project in Google Cloud Console.
-2. Enable **YouTube Data API v3** and **YouTube Analytics API**.
-3. Configure the OAuth consent screen and add your Google account as a test user if the app is in testing mode.
-4. Create an OAuth client ID suitable for the app's documented local flow.
-5. Complete the YouTube connection in the setup walkthrough and authorize the channel.
-
-See the [provider guide](docs/providers.md), [HTTP API guide](docs/api.md) and [troubleshooting guide](docs/troubleshooting.md) for details.
-
----
-
-## 🏗️ Application architecture
-
-AkshuTube AI is a Node.js application with a browser dashboard and a local SQLite workspace. The existing implementation is organized around independent pipeline agents and shared services:
-
-```mermaid
-flowchart TD
-  U[Creator] --> D[Dashboard]
-  D --> API[Express API / index.js]
-  API --> OP[AI Operator & Job Workflow]
-  OP --> A[Strategy · Script · Thumbnail · SEO agents]
-  A --> P[Production & Review Services]
-  P --> R[Chromium + FFmpeg Renderer]
-  P --> DB[(SQLite workspace database)]
-  P --> H[Human approval gate]
-  H --> Y[YouTube OAuth / Publishing]
-  Y --> AN[Analytics & Learning]
-  API --> MCP[MCP Server]
+```bash
+cp .env.example .env
 ```
 
-The dashboard and API are served by the same application process. Workspace-scoped services use isolated local data stores; the MCP server is an optional separate process. External AI, stock-media, video-generation and YouTube capabilities depend on the provider credentials and permissions configured by the operator.
+On Windows Command Prompt:
 
-## 🔁 Typical production workflow
+```bat
+copy .env.example .env
+```
 
-1. **Plan:** configure a channel and create a strategy or select a channel recipe.
-2. **Research and write:** use the strategy and script agents, optionally ingesting a public URL or repository.
-3. **Create media:** generate narration, visuals and a thumbnail with configured providers; local slideshow rendering remains the baseline path.
-4. **Render:** assemble the production locally with the configured Chromium/FFmpeg toolchain.
-5. **Review:** inspect the preview, captions, metadata, evidence and readiness checks in Review Studio.
-6. **Approve:** explicitly approve the production before it can enter the publishing workflow.
-7. **Publish and learn:** connect YouTube OAuth for publishing/analytics, then review performance and approve future learning recommendations.
+The template contains defaults and commented examples. Uncomment and configure only the variables needed by the implementation you restore. The presence of a variable in the template does not establish that its provider adapter is available in this branch.
 
-> Provider availability, model IDs, quotas and pricing change independently of this repository. Treat a configured provider as available only after a successful readiness probe or real request. Demo mode is isolated and does not validate paid-provider or YouTube connectivity.
+### Application settings
 
-## 🎬 What you can do
-
-| Area | Capabilities |
+| Variable | Template value / purpose |
 |---|---|
-| **Channel planning** | Manage separate channel workspaces, audience settings, content pillars, publishing cadence and ideas. |
-| **AI operator** | Build an editorial plan, research opportunities and prepare video tasks for review. |
-| **Video production** | Generate hooks, scripts, narration, visuals, titles, descriptions, tags and thumbnails. |
-| **Local rendering** | Assemble MP4 videos using Chromium and FFmpeg; use generated clips in supported hybrid workflows. |
-| **Review studio** | Inspect scenes, evidence, media rights, captions, metadata and quality checks; repair individual scenes. |
-| **Shorts** | Repurpose long-form productions into vertical 9:16 clips with captions. |
-| **Localization** | Translate metadata and captions and create dubbed editions with supported providers. |
-| **Publishing** | Schedule and publish approved videos after YouTube is connected. |
-| **Analytics & learning** | Review channel performance and approve evidence-based recommendations for future content. |
-| **Engagement** | Organize comments and prepare suggested replies for human review. |
-| **Multi-platform exports** | Prepare distribution packs for platforms such as Instagram Reels, TikTok, X and LinkedIn. External posting may still be manual. |
+| `NODE_ENV` | Defaults to `production` |
+| `PORT` | Defaults to `3456` |
+| `LOG_LEVEL` | Defaults to `info` |
+| `CHANNEL_NAME` | Channel display name placeholder |
+| `DEFAULT_AUTHOR` | Author name placeholder |
+| `TARGET_AUDIENCE` | Audience description placeholder |
+| `YOUTUBE_REGION` | Defaults to `US` |
+| `DEFAULT_PRIVACY_STATUS` | Defaults to `private` |
+| `API_KEY` | Optional API protection key, as described in the template |
+| `ANALYTICS_DB_PATH` | Defaults to `./data/analytics.db` |
+| `UPLOAD_PATH` | Defaults to `./uploads` |
+| `MAX_FILE_SIZE` | Defaults to `52428800` bytes |
 
----
+### AI and media provider variables
 
-## 🧠 AI providers and costs
+The template includes configuration examples for:
 
-AkshuTube AI is self-hosted, but **self-hosted does not automatically mean every generation is free**. The dashboard and local rendering can run on your computer; hosted AI providers may charge for text, speech, image or video requests.
+- **Text models:** `OPENAI_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`, `MOONSHOT_API_KEY`, `GLM_API_KEY`, `MIMO_API_KEY`, and `MINIMAX_TEXT_API_KEY`.
+- **Local text models:** `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `LOCAL_LLM_BASE_URL`, and `LOCAL_LLM_MODEL`.
+- **Speech:** `TTS_PROVIDER`, `KOKORO_TTS_URL`, `LOCAL_TTS_URL`, `ELEVENLABS_API_KEY`, and related voice settings.
+- **Stock media:** `PEXELS_API_KEY` and `PIXABAY_API_KEY`.
+- **Video generation:** `REPLICATE_API_TOKEN`, `MINIMAX_API_KEY`, `KLING_ACCESS_KEY`, `KLING_SECRET_KEY`, and `DASHSCOPE_API_KEY`.
+- **Media tools:** `FFMPEG_PATH`, `VIDEO_PROVIDER`, and video output settings.
+- **YouTube OAuth:** `YOUTUBE_REDIRECT_URI`; the template notes that desktop application credentials are required.
 
-| Workflow | Options |
-|---|---|
-| Text and scripts | Google Gemini, OpenAI, OpenRouter, DeepSeek and other configured providers; local options such as Ollama are also documented. |
-| Narration | Gemini TTS, OpenAI speech, ElevenLabs, Kokoro-compatible services, Piper and Edge-TTS. |
-| Images and footage | Supported image providers, Pexels / Pixabay stock footage and bundled demo artwork. |
-| Video clips | Supported third-party video-generation adapters; usage is provider-dependent and may be paid. |
-| Video assembly | Local Chromium + FFmpeg rendering. |
+These are configuration examples from the checked-in template. Provider support, model availability, pricing, quotas, and authentication behavior must be confirmed against the corresponding provider implementation and current provider documentation after the missing source modules are restored.
 
-**To keep initial costs low:** start with demo mode, then use a local text model and local narration setup where practical. Keep generated video providers disabled until you understand their pricing. Check each provider's current pricing, quotas and regional availability before adding a payment method.
+## AI provider guide
 
-See [AI provider setup](docs/providers.md) for provider-specific configuration and [`.env.example`](.env.example) for available environment variables.
+The environment template advertises both local and hosted provider options.
 
----
+| Category | Examples in `.env.example` | Cost note |
+|---|---|---|
+| Local text inference | Ollama, OpenAI-compatible local endpoint | May avoid per-request hosted API charges; local hardware and setup still have costs |
+| Hosted text inference | OpenAI, Gemini, OpenRouter, DeepSeek and others | Provider pricing and quotas apply |
+| Local speech | Kokoro-compatible service, Piper, Edge-TTS | Availability and operating costs depend on the chosen service |
+| Hosted speech | ElevenLabs and cloud provider speech options | May incur usage charges |
+| Stock media | Pexels, Pixabay | Check each service's current API terms and limits |
+| Generated video | Replicate, MiniMax, Kling, Gemini, DashScope/Wan | Often usage-based; verify pricing before enabling |
 
-## 🛠️ Useful commands
+No provider is guaranteed to be free. The adapter source files are not present in this branch, so this table should be treated as a guide to the variables advertised by the configuration template—not a compatibility guarantee.
 
-| Command | Purpose |
-|---|---|
-| `npm run demo` | Launch an isolated demo with publishing disabled. |
-| `npm run walkthrough` | Configure providers and channel credentials interactively. |
-| `npm start` | Start the normal dashboard and API server. |
-| `npm test` | Run the project's system test suite. |
-| `npm run test:dashboard` | Run dashboard tests. |
-| `npm run lint` | Run ESLint. |
-| `npm run docs:screenshots` | Capture dashboard screenshots from the local demo workflow. |
-| `npm run mcp` | Start the MCP server. |
+A provider-specific guide does not currently exist at `docs/providers.md`. Do not rely on older links to that missing file.
 
----
+## Video generation tutorial
 
-## 📚 Documentation
+A real, step-by-step generation tutorial cannot be verified until the missing application modules are restored. The intended workflow is:
 
-- [Feature guide](docs/features.md)
-- [AI provider setup](docs/providers.md)
-- [HTTP API](docs/api.md)
-- [Troubleshooting](docs/troubleshooting.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing guide](CONTRIBUTING.md)
+1. Configure channel settings in the application.
+2. Choose a topic and review its sources.
+3. Generate and edit the script.
+4. Create or select a thumbnail.
+5. Configure narration and visual-generation providers.
+6. Render the video with the local media pipeline.
+7. Inspect the rendered output and scene quality.
+8. Approve the production.
+9. Connect YouTube OAuth credentials and publish or schedule.
+10. Review analytics after publication.
 
-## 🔐 Security and responsible use
+Hosted AI, speech, image, stock-media, and video providers may require separate credentials. YouTube publishing requires valid Google/YouTube OAuth credentials. Do not assume these integrations are operational in the current checkout.
 
-- Keep API keys, OAuth secrets, database files and generated private media out of public commits.
-- Use `.env.example` as a template; create your own local `.env` file.
-- Review factual claims, source evidence, media rights and synthetic-media disclosure requirements before publishing.
-- Follow YouTube's Terms of Service, Community Guidelines and applicable copyright rules.
-- Do not automate spam, impersonation, misleading content or unauthorized uploads.
+## Demo and screenshots
 
-## 🧩 Project structure
+The package declares `npm run demo`, and `.env.example` contains a commented `DEMO_MODE` setting describing an isolated demo mode. The demo implementation and dashboard assets are absent from the current branch, so demo behavior cannot be confirmed.
+
+Only the banner SVG is currently tracked under `assets/`. Add real, locally stored screenshots before documenting dashboard screens or sample generated artwork. Clearly caption sample artwork as sample material, not as a generated or published video.
+
+## Testing
+
+The following commands are declared in `package.json`:
+
+| Command | Declared purpose | Current source status |
+|---|---|---|
+| `npm ci` | Install exact locked dependencies | Lockfile is present; installation not run as part of this audit |
+| `npm run lint` | Run `eslint .` | Script exists; not executed in this audit |
+| `npm test` | Run `node test.js` | `test.js` imports missing modules |
+| `npm run test:dashboard` | Run `tests/dashboard.test.js` | Target file is absent |
+| `npm run demo` | Run `node index.js --demo` | Entry point imports missing modules |
+
+**No tests are reported as passing.** The commands above were inspected in `package.json`; they were not executed during this documentation audit. Restore the missing implementation and test files before treating the test suite as a release gate.
+
+## Project structure
+
+This is the tracked file layout of the current `main` branch (not an aspirational architecture tree):
 
 ```text
 .
-├── agents/                 # Strategy, scripts, thumbnails, SEO and publishing agents
-├── assets/                 # Dashboard screenshots and demo artwork
-├── dashboard/              # Web dashboard UI
-├── database/               # SQLite schema and data access
-├── docs/                   # Feature, provider, API and troubleshooting guides
-├── mcp/                    # Model Context Protocol server and agent definitions
-├── routes/                 # API routes
-├── schedules/              # Scheduled automation tasks
-├── tests/                  # Automated tests
-├── utils/                  # AI, media, rendering and automation services
-├── .env.example            # Safe configuration template
-├── index.js                # Application entry point
-└── package.json            # Dependencies and npm scripts
+├── assets/
+│   └── akshutube-banner.svg
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── Dockerfile
+├── LICENSE
+├── README.md
+├── docker-compose.yml
+├── eslint.config.js
+├── index.js
+├── modern-auth.js
+├── oauth-server.js
+├── package-lock.json
+├── package.json
+├── render.yaml
+├── setup.js
+└── walkthrough.js
 ```
 
-## 👤 Maintainer and project attribution
+The application entry point and several scripts refer to directories that are not currently tracked. Restore those directories from the intended source before using the package scripts.
+
+## Documentation
+
+The following project documents exist in the current branch:
+
+- [Contributing guide](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+- [MIT license](LICENSE)
+- [Environment template](.env.example)
+- [Dockerfile](Dockerfile)
+- [Docker Compose configuration](docker-compose.yml)
+- [Render deployment configuration](render.yaml)
+
+The following links appeared in earlier documentation but do **not** exist in the current branch:
+
+- `docs/features.md`
+- `docs/providers.md`
+- `docs/api.md`
+- `docs/troubleshooting.md)
+
+They have intentionally not been linked as if they were available.
+
+## Security
+
+- Never commit API keys, OAuth client secrets, access tokens, or private credentials.
+- Keep local `.env` files out of version control. The checked-in `.gitignore` excludes `.env`, `.env.local`, and `.env.production`.
+- The ignore rules also cover credential/token files, database files, logs, uploads, and generated media.
+- Use placeholder values in examples; never paste real secrets into README files, issues, or screenshots.
+- Keep YouTube publishing approval under human control and review the final video, metadata, permissions, and visibility before publishing.
+- Follow YouTube policies, copyright rules, provider terms, and applicable synthetic-media disclosure requirements.
+- If exposing a local instance beyond localhost, review the host binding and API-key configuration first.
+
+## Troubleshooting
+
+Because the core modules are absent, the most important current troubleshooting step is to verify that the source tree is complete.
+
+| Symptom | What to check |
+|---|---|
+| `Cannot find module './utils/...'` | The referenced `utils/` source directory is missing from this branch. Restore the intended source files. |
+| `Cannot find module './database/db'` | Restore the database implementation; the `sqlite3` dependency alone is not the database layer. |
+| Agent or route import errors | Restore the `agents/` and `routes/` directories referenced by `index.js`. |
+| `npm run test:dashboard` cannot find its test file | The declared `tests/dashboard.test.js` target is absent. |
+| `npm run mcp` cannot find its entry point | The declared `mcp/server.js` target is absent. |
+| Port already in use | After restoring the app, set an unused `PORT` value in your local `.env`. The template default is `3456`. |
+| Provider authentication fails | Check the selected provider's API key, endpoint, model availability, and current account limits once its adapter is restored. |
+| YouTube OAuth fails | Verify the Google OAuth application type, redirect URI, and authorized test users. The full credential manager is not present in this branch. |
+| FFmpeg or browser rendering fails | Verify that FFmpeg and the required Playwright browser are installed and that the restored renderer's configured paths are valid. |
+
+Do not work around missing source imports by creating empty placeholder modules; restore the real implementations so the application behavior remains intact.
+
+## Contributing
+
+Contributions are welcome. Before submitting a change:
+
+1. Fork the repository.
+2. Create a focused branch.
+3. Install dependencies with `npm ci`.
+4. Make a small, reviewable change.
+5. Run the relevant lint and test commands when the source tree is complete.
+6. Include reproduction steps for bug fixes and screenshots only when they show the real application.
+7. Open a pull request describing the change and its verification status.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository's contribution guidance. Because the current checkout is incomplete, restore the missing project modules before attempting feature development or relying on the documented test scripts.
+
+## Maintainer and attribution
 
 Maintained and customized by **[Akshat Singh Tomar](https://github.com/Akshattomar2)**.
 
-This repository is a customized adaptation of the open-source [youtube-automation-agent](https://github.com/darkzOGx/youtube-automation-agent). The upstream MIT license and relevant notices are retained in this distribution. The screenshots and demo artwork are included from the upstream project as part of the adapted codebase. This attribution does not imply that the maintainer authored the upstream project or created those original assets.
-
-If you build on this adaptation, retain the applicable license and attribution notices and review third-party provider terms for your own use.
+This repository identifies itself as a customized adaptation of the open-source [youtube-automation-agent](https://github.com/darkzOGx/youtube-automation-agent). The MIT license and attribution notice are retained in this distribution. The current branch contains the [LICENSE](LICENSE) file; review upstream and third-party notices when restoring or redistributing source and assets.
 
 ---
 
