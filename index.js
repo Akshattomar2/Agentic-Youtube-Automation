@@ -180,7 +180,7 @@ class YouTubeAutomationAgent {
 
   async initialize() {
     try {
-      console.log(chalk.cyan.bold(`\n🎬 AkshuTube AI v${version}${this.demoMode ? ' [INTERACTIVE DEMO SANDBOX]' : ''}`));
+      console.log(chalk.cyan.bold(`\n🎬 StudioFlow AI v${version}${this.demoMode ? ' [INTERACTIVE DEMO SANDBOX]' : ''}`));
       console.log(chalk.gray('─'.repeat(50)));
 
       if (this.demoMode) {
@@ -279,7 +279,7 @@ class YouTubeAutomationAgent {
       // Setup API endpoints once; workspace middleware routes requests to the target channel
       this.setupAPI();
       this.isInitialized = true;
-      this.logger.success(`AkshuTube AI initialized (${this.workspaces.listWorkspaces().length} channel workspace(s) active)!`);
+      this.logger.success(`StudioFlow AI initialized (${this.workspaces.listWorkspaces().length} channel workspace(s) active)!`);
       return true;
     } catch (error) {
       this.logger.error('Failed to initialize:', error);
@@ -2499,7 +2499,7 @@ class YouTubeAutomationAgent {
     const HOST = process.env.HOST || '127.0.0.1';
     this.listenHost = HOST;
     this.app.listen(PORT, HOST, () => {
-      console.log(chalk.green(`\n✅ AkshuTube AI running on ${HOST}:${PORT}`));
+      console.log(chalk.green(`\n✅ StudioFlow AI running on ${HOST}:${PORT}`));
       if (!isLoopbackHost(HOST) && !process.env.API_KEY) {
         console.log(chalk.yellow(`⚠️  HOST=${HOST} exposes the dashboard to your network without API_KEY. Set API_KEY in .env to protect generation, approval, and publishing routes.`));
       }
