@@ -142,7 +142,7 @@ class ModernAuth {
               <html>
                 <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px;">
                   <h1 style="color: #4CAF50;">🎉 Authentication Successful!</h1>
-                  <p>Your AkshuTube AI has been authorized!</p>
+                  <p>Your StudioFlow AI has been authorized!</p>
                   <p><strong>"Ethereal Dreamscript"</strong> is ready for automation.</p>
                   <p>You can close this window and return to the terminal.</p>
                 </body>
@@ -167,7 +167,7 @@ class ModernAuth {
         res.end(`
           <html>
             <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px;">
-              <h1>🎬 AkshuTube AI</h1>
+              <h1>🎬 StudioFlow AI</h1>
               <p>Waiting for OAuth callback...</p>
               <p>Please complete the authorization in the other tab.</p>
             </body>

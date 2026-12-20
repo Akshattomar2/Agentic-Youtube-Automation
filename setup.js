@@ -16,9 +16,9 @@ class YouTubeAutomationSetup {
   }
 
   async run() {
-    console.log(chalk.cyan.bold('\n🎬 AkshuTube AI Setup'));
+    console.log(chalk.cyan.bold('\n🎬 StudioFlow AI Setup'));
     console.log(chalk.gray('═'.repeat(60)));
-    console.log(chalk.cyan('Welcome to the AkshuTube AI setup wizard!'));
+    console.log(chalk.cyan('Welcome to the StudioFlow AI setup wizard!'));
     console.log(chalk.gray('This will configure your system for fully automated YouTube content creation.\n'));
 
     const { mode } = await inquirer.prompt([{
@@ -112,7 +112,7 @@ class YouTubeAutomationSetup {
   async createEnvironmentFile() {
     console.log(chalk.cyan('\n🔧 Creating environment configuration...'));
     
-    const envContent = `# AkshuTube AI Environment Configuration
+    const envContent = `# StudioFlow AI Environment Configuration
 # Generated on ${new Date().toISOString()}
 
 # Application Settings
@@ -197,7 +197,7 @@ SCREENSHOT_PATH=./debug/screenshots
     
     // Create Windows batch file
     const windowsScript = `@echo off
-echo Starting AkshuTube AI...
+echo Starting StudioFlow AI...
 node index.js
 pause`;
     
@@ -205,7 +205,7 @@ pause`;
     
     // Create Unix shell script
     const unixScript = `#!/bin/bash
-echo "Starting AkshuTube AI..."
+echo "Starting StudioFlow AI..."
 node index.js`;
     
     await fs.writeFile(path.join(__dirname, 'start.sh'), unixScript);

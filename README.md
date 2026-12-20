@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="assets/akshutube-banner.svg" alt="AkshuTube AI" width="100%" />
+  <img src="assets/studioflow-banner.svg" alt="StudioFlow AI" width="100%" />
 
-  <h1>AkshuTube AI</h1>
+  <h1>StudioFlow AI</h1>
   <p><strong>Plan Smarter. Create Faster. Automate YouTube with AI.</strong></p>
   <p>A self-hosted YouTube production platform concept built around AI-assisted planning, media generation, review, and publishing workflows.</p>
 
@@ -30,7 +30,7 @@
 
 ## Project status
 
-AkshuTube AI is documented as an AI-assisted YouTube production system. The repository metadata and `index.js` describe a Node.js/Express application with SQLite, AI-provider integrations, video-production services, and channel-management workflows.
+StudioFlow AI is documented as an AI-assisted YouTube production system. The repository metadata and `index.js` describe a Node.js/Express application with SQLite, AI-provider integrations, video-production services, and channel-management workflows.
 
 However, a source-tree audit of the current `main` branch found only the root-level project files and one SVG banner. The following implementation directories referenced by `index.js` or `package.json` are not present:
 
@@ -66,7 +66,7 @@ The project is designed around human review rather than silently publishing unre
 
 The repository currently contains one visual asset:
 
-- [AkshuTube AI banner](assets/akshutube-banner.svg)
+- [StudioFlow AI banner](assets/studioflow-banner.svg)
 
 There are no tracked dashboard screenshots or demo-artwork files in the current branch. In particular, the paths `assets/screenshots/` and `assets/demo/artwork/` referenced by earlier documentation are absent. No fabricated or remotely sourced screenshots are used in this README.
 
@@ -306,7 +306,7 @@ This is the tracked file layout of the current `main` branch (not an aspirationa
 ```text
 .
 ├── assets/
-│   └── akshutube-banner.svg
+│   └── studioflow-banner.svg
 ├── .dockerignore
 ├── .env.example
 ├── .gitignore
@@ -401,7 +401,7 @@ This repository identifies itself as a customized adaptation of the open-source 
 ---
 
 <div align="center">
-  <strong>AkshuTube AI</strong><br />
+  <strong>StudioFlow AI</strong><br />
   <sub>Plan smarter · Create faster · Review carefully · Publish with control</sub><br /><br />
   <a href="https://github.com/Akshattomar2/Agentic-Youtube-Automation">View repository</a>
 </div>
