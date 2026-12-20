@@ -306,7 +306,7 @@ This is the tracked file layout of the current `main` branch (not an aspirationa
 ```text
 .
 ├── assets/
-│   └── akshutube-banner.svg
+│   └── studioflow-banner.svg
 ├── .dockerignore
 ├── .env.example
 ├── .gitignore
