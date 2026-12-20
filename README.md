@@ -109,7 +109,6 @@ flowchart TD
     Entry -. imports unavailable .-> Scheduler[schedules/]
     Scripts -. target unavailable .-> MCP[mcp/server.js]
     Scripts -. target unavailable .-> Tests[tests/]
-    style Missing fill:#fff4e5,stroke:#b7791f,color:#663c00
     style Agents fill:#fff4e5,stroke:#b7791f,color:#663c00
     style Services fill:#fff4e5,stroke:#b7791f,color:#663c00
     style Database fill:#fff4e5,stroke:#b7791f,color:#663c00
