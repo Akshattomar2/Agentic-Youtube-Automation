@@ -1763,7 +1763,7 @@ class SystemTest {
     const fs = require('fs').promises;
     const os = require('os');
     const { DiscoverabilityService } = require('./utils/discoverability-service');
-    const { AkshuSEOAdapter } = require('./utils/discoverability-adapters/akshuseo');
+    const { AkshuSEOAdapter } = require('./utils/discoverability-adapters/darkzseo');
     const { OperatorService } = require('./utils/operator-service');
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'yaa-discoverability-'));
     const db = new Database();
@@ -3358,7 +3358,7 @@ class SystemTest {
       './agents/publishing-scheduling-agent',
       './agents/analytics-optimization-agent',
       './utils/discoverability-service',
-      './utils/discoverability-adapters/akshuseo'
+      './utils/discoverability-adapters/darkzseo'
     ];
 
     for (const agentFile of agentFiles) {

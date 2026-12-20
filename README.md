@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Akshattomar2/Agentic-Youtube-Automation/main/assets/akshutube-banner.svg" alt="AkshuTube AI — create, review and publish videos with AI" width="100%" />
+  <img src="assets/akshutube-banner.svg" alt="AkshuTube AI — create, review and publish videos with AI" width="100%" />
 
   <p><strong>Your self-hosted AI video studio for YouTube.</strong><br />Turn an idea, article or GitHub repository into a narrated video, review every scene, create Shorts and publish only when you approve.</p>
 
@@ -27,31 +27,31 @@ AkshuTube AI brings the video-production workflow into one local dashboard. Plan
 ### Your video command center
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-overview.png"><img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-overview.png" alt="AkshuTube AI dashboard overview with review queue, generation jobs and upcoming releases" width="100%" /></a>
+  <a href="assets/screenshots/studio-overview.png"><img src="assets/screenshots/studio-overview.png" alt="AkshuTube AI dashboard overview with review queue, generation jobs and upcoming releases" width="100%" /></a>
 </p>
 <p align="center"><sub>Overview · Review queue · Generation progress · Upcoming releases</sub></p>
 
 ### Plan with the AI operator
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-operator.png"><img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-operator.png" alt="AI operator workspace for channel strategy and video planning" width="100%" /></a>
+  <a href="assets/screenshots/studio-operator.png"><img src="assets/screenshots/studio-operator.png" alt="AI operator workspace for channel strategy and video planning" width="100%" /></a>
 </p>
 <p align="center"><sub>Set your channel goals and let the operator prepare a plan for your review.</sub></p>
 
 ### Review before you publish
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-review.png"><img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/screenshots/studio-review.png" alt="Video review studio with preview, quality checks and publishing controls" width="100%" /></a>
+  <a href="assets/screenshots/studio-review.png"><img src="assets/screenshots/studio-review.png" alt="Video review studio with preview, quality checks and publishing controls" width="100%" /></a>
 </p>
 <p align="center"><sub>Inspect the video, scenes, metadata and quality checks before approving it.</sub></p>
 
 ### Sample visual assets
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/demo/artwork/concorde.jpg" alt="Concorde aircraft above clouds" width="24%" />
-  <img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/demo/artwork/ocean.jpg" alt="Underwater data center concept" width="24%" />
-  <img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/demo/artwork/bridge.jpg" alt="Golden Gate Bridge in fog" width="24%" />
-  <img src="https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/master/assets/demo/artwork/subway.jpg" alt="Historic underground subway concept" width="24%" />
+  <img src="assets/demo/artwork/concorde.jpg" alt="Concorde aircraft above clouds" width="24%" />
+  <img src="assets/demo/artwork/ocean.jpg" alt="Underwater data center concept" width="24%" />
+  <img src="assets/demo/artwork/bridge.jpg" alt="Golden Gate Bridge in fog" width="24%" />
+  <img src="assets/demo/artwork/subway.jpg" alt="Historic underground subway concept" width="24%" />
 </p>
 <p align="center"><sub>Bundled demo artwork used to preview the workflow. These are sample visuals, not proof of published channel results.</sub></p>
 
@@ -170,6 +170,39 @@ You do **not** need YouTube OAuth to create and download an MP4. Connect a chann
 See the [provider guide](docs/providers.md), [HTTP API guide](docs/api.md) and [troubleshooting guide](docs/troubleshooting.md) for details.
 
 ---
+
+## 🏗️ Application architecture
+
+AkshuTube AI is a Node.js application with a browser dashboard and a local SQLite workspace. The existing implementation is organized around independent pipeline agents and shared services:
+
+```mermaid
+flowchart TD
+  U[Creator] --> D[Dashboard]
+  D --> API[Express API / index.js]
+  API --> OP[AI Operator & Job Workflow]
+  OP --> A[Strategy · Script · Thumbnail · SEO agents]
+  A --> P[Production & Review Services]
+  P --> R[Chromium + FFmpeg Renderer]
+  P --> DB[(SQLite workspace database)]
+  P --> H[Human approval gate]
+  H --> Y[YouTube OAuth / Publishing]
+  Y --> AN[Analytics & Learning]
+  API --> MCP[MCP Server]
+```
+
+The dashboard and API are served by the same application process. Workspace-scoped services use isolated local data stores; the MCP server is an optional separate process. External AI, stock-media, video-generation and YouTube capabilities depend on the provider credentials and permissions configured by the operator.
+
+## 🔁 Typical production workflow
+
+1. **Plan:** configure a channel and create a strategy or select a channel recipe.
+2. **Research and write:** use the strategy and script agents, optionally ingesting a public URL or repository.
+3. **Create media:** generate narration, visuals and a thumbnail with configured providers; local slideshow rendering remains the baseline path.
+4. **Render:** assemble the production locally with the configured Chromium/FFmpeg toolchain.
+5. **Review:** inspect the preview, captions, metadata, evidence and readiness checks in Review Studio.
+6. **Approve:** explicitly approve the production before it can enter the publishing workflow.
+7. **Publish and learn:** connect YouTube OAuth for publishing/analytics, then review performance and approve future learning recommendations.
+
+> Provider availability, model IDs, quotas and pricing change independently of this repository. Treat a configured provider as available only after a successful readiness probe or real request. Demo mode is isolated and does not validate paid-provider or YouTube connectivity.
 
 ## 🎬 What you can do
 
