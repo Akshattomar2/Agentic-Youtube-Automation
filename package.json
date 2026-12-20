@@ -1,7 +1,7 @@
 {
-  "name": "akshutube-ai",
+  "name": "studioflow-ai",
   "version": "3.0.0",
-  "description": "AkshuTube AI \u2014 a self-hosted AI-powered YouTube video creation, review and publishing platform.",
+  "description": "StudioFlow AI — a self-hosted AI-assisted video creation, review and publishing platform.",
   "main": "index.js",
   "bin": {
     "youtube-automation-agent": "bin/cli.js"
