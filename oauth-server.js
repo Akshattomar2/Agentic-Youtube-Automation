@@ -31,7 +31,7 @@ class OAuthServer {
         
         res.send(`
           <h1>🎉 Authentication Successful!</h1>
-          <p>Your AkshuTube AI has been successfully authorized!</p>
+          <p>Your StudioFlow AI has been successfully authorized!</p>
           <p>You can close this window and return to the terminal.</p>
           <style>
             body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
@@ -39,7 +39,7 @@ class OAuthServer {
           </style>
         `);
         
-        console.log(chalk.green('\n✅ Authentication successful! Starting AkshuTube AI...'));
+        console.log(chalk.green('\n✅ Authentication successful! Starting StudioFlow AI...'));
         
         // Close the server after successful auth
         setTimeout(() => {
@@ -55,7 +55,7 @@ class OAuthServer {
 
     this.app.get('/', (req, res) => {
       res.send(`
-        <h1>🎬 AkshuTube AI</h1>
+        <h1>🎬 StudioFlow AI</h1>
         <p>OAuth callback server is running...</p>
         <p>Please complete the authorization process.</p>
         <style>
@@ -90,7 +90,7 @@ class OAuthServer {
   }
 
   async startMainApplication() {
-    console.log(chalk.cyan('\n🚀 Starting AkshuTube AI...'));
+    console.log(chalk.cyan('\n🚀 Starting StudioFlow AI...'));
     
     // Import and start the main application
     const { spawn } = require('child_process');
@@ -135,7 +135,7 @@ class OAuthServer {
       prompt: 'consent'
     });
 
-    console.log(chalk.cyan.bold('\n🎬 AkshuTube AI - OAuth Setup'));
+    console.log(chalk.cyan.bold('\n🎬 StudioFlow AI - OAuth Setup'));
     console.log(chalk.gray('═'.repeat(60)));
     console.log(chalk.cyan('\n🔗 Please visit this URL to authorize the application:'));
     console.log(chalk.blue.underline(authUrl));
